@@ -1,0 +1,41 @@
+
+DSPy (Declarative Self-improving Python)
+
+	DSPy is a GenAI authoring framework, that simplifies the development of GenAI applications
+
+	Use cases:
+	- RAG
+	- Chain-of-thought prompting
+	- Structured output generation (like JSON)
+	- LLM pipelines for agents or tools
+
+	It also offers:
+	- prompt optimization (i.e. we don't have to spend hours in prompt engineering)
+	- fine-tune LM weights with DSPy Optimizer
+	- supports streaming, async, and more out of the box
+	- No vendor-lockin, easily migrate to-and-from frameworks
+
+DSPy backbone consists of two classes:
+
+	- dspy.Signature
+
+		Concretely defines input and output fields of LLM interaction
+
+	- dspy.Module
+
+		Encapsulates logic for interacting with LM's. They can contain child modules and we can add custom logic for advanced workflows
+
+		Examples:
+
+			- dspy.Predict
+
+				Formats user input and parses LM output based on signature
+
+			- dspy.ChainOfThought
+
+				We request the LM to include reasoning along with answer
+
+			- dspy.ReAct
+
+				The common abstraction of continuous tool calling
+
